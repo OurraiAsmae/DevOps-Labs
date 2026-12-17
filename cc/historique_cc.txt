@@ -1,0 +1,43 @@
+﻿*   commit b3f3f3ef504b5c946c16b1bf776b29f298433130
+|\  Merge: 8b61ae5 94bc704
+| | Author: OurraiAsmae <ourrasmae@gmail.com>
+| | 
+| |     Merge branch 'fr-main'
+| | 
+| * commit 94bc70492334048d18523e88fc12edc315b718bc
+| | Author: OurraiAsmae <ourrasmae@gmail.com>
+| | 
+| |     Affiche 3
+| | 
+| * commit 86e4e8aec60625471228f9c155f670ca682879b8
+| | Author: OurraiAsmae <ourrasmae@gmail.com>
+| | 
+| |     Affiche 2
+| | 
+| * commit 1d2779c97c102584464146de4e5151fd075946ef
+| | Author: OurraiAsmae <ourrasmae@gmail.com>
+| | 
+| |     Affiche 1
+| | 
+| * commit 4a13f58ec2bb39779b138a3eb0c33a1738374645
+|/  Author: OurraiAsmae <ourrasmae@gmail.com>
+|   
+|       Ajout m├®thode main
+| 
+* commit 8b61ae513088b82a1468b058c222afdde9a79476
+| Author: lachgar <lachgar.m@gmail.com>
+| 
+* commit 153eaeec64867e78cedaf55db31ec32c6ad2090f
+| Author: lachgar <lachgar.m@gmail.com>
+| 
+|     commit 1
+| 
+* commit 26b03ee102a06b8a75fda80fdbcd503a6caff90c
+| Author: lachgar <lachgar.m@gmail.com>
+| 
+|     commit 1
+| 
+* commit a2496b4aa39913d4b9ab322b23085f593037f8a7
+  Author: lachgar <lachgar.m@gmail.com>
+  
+      commit 1

@@ -1,0 +1,29 @@
+﻿* commit cf56bc76ffcd9f2a8c05a4bed6dd75ad2faedd42
+| Author: OurraiAsmae <ourrasmae@gmail.com>
+| 
+|     Ajout cornichon dans jambon_beurre.txt
+| 
+* commit bd15fad813be3e281f4de958fd2dc4cf773d136f
+| Author: OurraiAsmae <ourrasmae@gmail.com>
+| 
+|     Ajout ketchup dans hot_dog.txt
+| 
+* commit 48e244a1c14035cd3b35fe0d31131f957ee3feda
+| Author: OurraiAsmae <ourrasmae@gmail.com>
+| 
+|     Ajout jambon_beurre.txt
+| 
+* commit 7487672b5f3885056b9b615cde2d27d3993b33db
+| Author: OurraiAsmae <ourrasmae@gmail.com>
+| 
+|     Ajout hot_dog.txt
+| 
+* commit b7b43156708fe4a6ffae11f78451275b72af3141
+| Author: OurraiAsmae <ourrasmae@gmail.com>
+| 
+|     Ajout oignon dans burger.txt
+| 
+* commit 953800fd2f2aed77125709ee89bf33180447f6aa
+  Author: OurraiAsmae <ourrasmae@gmail.com>
+  
+      Ajout burger.txt

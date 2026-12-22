@@ -1,0 +1,36 @@
+=== Validation Lab 01 (2026-12-22) ===
+
+--- Environnement ---
+git --version:
+git version 2.56.0.windows.4
+
+git config --global (identité):
+user.name=OurraiAsmae
+user.email=ourrasmae@gmail.com
+
+--- Dépôt Lab01-Git (TP_GiT) ---
+git remote -v:
+origin	https://github.com/OurraiAsmae/TP_GiT.git (fetch)
+origin	https://github.com/OurraiAsmae/TP_GiT.git (push)
+
+git branch -a:
+* main
+  remotes/origin/main
+
+Historique existant vérifié (avant ajout de la documentation et du correctif BOM):
+* 32828e6 (HEAD -> main, origin/main) Ajout des travaux sandwich, cc et historiques Git
+* 06d1bb1 deuxième revision
+* 46736d2 Ajout description.txt
+
+--- Validation fonctionnelle Java (cc/Test.java) ---
+1) Avant correctif (BOM UTF-8 détecté):
+javac 21.0.13.0.3
+c:\Users\asmae\DevOps-Labs\Lab01-Git\cc\Test.java:1: error: illegal character: '\ufeff'
+
+2) Après suppression du BOM UTF-8 (UTF-8 sans BOM):
+javac 21.0.13.0.3
+Compilation: exit code 0
+Exécution (java Test):
+1
+2
+3

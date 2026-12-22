@@ -1,15 +1,29 @@
-# Fichiers compilés Java
-*.class
+# Document d'instructions local (ne jamais publier sur GitHub)
+devops_Lab_Instructions.pdf
 
-# Fichiers temporaires et éditeurs
-*.tmp
-*.swp
-*~
-.DS_Store
-Thumbs.db
-
-# Environnements et secrets
+# Secrets et variables d'environnement
 .env
 .env.*
 *.pem
 *.key
+*.p12
+*.jks
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*~
+.vscode/
+.idea/
+
+# Artefacts de build courants
+*.class
+target/
+build/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/

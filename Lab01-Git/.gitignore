@@ -1,0 +1,15 @@
+# Fichiers compilés Java
+*.class
+
+# Fichiers temporaires et éditeurs
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Environnements et secrets
+.env
+.env.*
+*.pem
+*.key

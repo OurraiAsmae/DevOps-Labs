@@ -36,10 +36,10 @@ DevOps-Labs/
 | 13 | [Lab13-Docker-Registries/](Lab13-Docker-Registries/) | Maîtriser les Registres Docker : Docker Hub et GHCR | Terminé |
 | 14 | [Lab14-Pipeline-CICD-Complet/](Lab14-Pipeline-CICD-Complet/) | Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker | Terminé |
 | 15 | [Lab15-Kubernetes-Intro/](Lab15-Kubernetes-Intro/) | Introduction à Kubernetes : Pods, Deployments et Services | Terminé |
-| 16 | [Lab16-K8s-SpringBoot/](Lab16-K8s-SpringBoot/) | Déploiement d'une Application Spring Boot sur Kubernetes | En cours |
-| 17 | `Lab17-K8s-Microservices/` | Déploiement d'une Architecture Microservices sur Kubernetes | Non démarré |
-| 18 | `Lab18-K8s-ConfigMaps-Secrets/` | Lab pratique : Configuration Kubernetes avec ConfigMaps et Secrets | Non démarré |
-| 19 | `Lab19-K8s-Volumes-PV-PVC/` | Lab pratique : Persistance des données avec Kubernetes – Volumes, PV et PVC | Non démarré |
+| 16 | [Lab16-K8s-SpringBoot/](Lab16-K8s-SpringBoot/) | Déploiement d'une Application Spring Boot sur Kubernetes | Terminé |
+| 17 | [Lab17-K8s-Microservices/](Lab17-K8s-Microservices/) | Déploiement d'une Architecture Microservices sur Kubernetes | Terminé |
+| 18 | [Lab18-K8s-ConfigMaps-Secrets/](Lab18-K8s-ConfigMaps-Secrets/) | Lab pratique : Configuration Kubernetes avec ConfigMaps et Secrets | Terminé |
+| 19 | [Lab19-K8s-Volumes-PV-PVC/](Lab19-K8s-Volumes-PV-PVC/) | Lab pratique : Persistance des données avec Kubernetes – Volumes, PV et PVC | Terminé |
 
 ## Suivi et gouvernance
 

@@ -1,0 +1,40 @@
+=== Journal réel d'exécution — Lab 04 (2026-12-23) ===
+
+--- 1. Environnement local ---
+node --version : v26.15.1
+npm --version  : 11.21.3
+git --version  : git version 2.56.0.windows.4
+
+--- 2. Génération du lockfile pour le cache npm GitHub Actions ---
+$ npm install --package-lock-only
+up to date, audited 1 package in 1s
+found 0 vulnerabilities
+
+--- 3. Vérification syntaxique ---
+$ node --check index.js
+(exit code 0)
+$ node --check index.test.js
+(exit code 0)
+
+--- 4. Exécution des tests unitaires ---
+$ npm test
+
+> ci-lab-nodejs@1.0.0 test
+> node --test
+
+Tous les tests ont réussi !
+✔ index.test.js (81.2678ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.6661
+
+--- 5. Workflow GitHub Actions configuré ---
+Fichier : .github/workflows/lab04-ci.yml
+Déclencheurs : push (main, paths Lab04), pull_request (main, paths Lab04), workflow_dispatch
+Runner : ubuntu-latest
+Actions : actions/checkout@v4, actions/setup-node@v4 (node-version: 20, cache: npm)

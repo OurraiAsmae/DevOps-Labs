@@ -1,0 +1,46 @@
+=== Journal réel d'exécution — Lab 05 (2026-12-23) ===
+
+--- 1. Installation des dépendances ---
+$ npm install (express ^4.21.2, jest ^29.7.0, supertest ^7.0.0)
+added 356 packages, and audited 357 packages
+found 0 vulnerabilities
+
+--- 2. Vérification syntaxique ---
+$ node --check app.js
+(exit code 0)
+
+--- 3. Tests Jest + Supertest (état nominal) ---
+$ npm test
+PASS tests/app.test.js
+  GET /
+    √ should return a message (30 ms)
+  GET /health
+    √ should return OK (4 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+
+--- 4. Simulation d'erreur volontaire (/health -> 'KO') ---
+$ npm test
+FAIL tests/app.test.js
+  GET /
+    √ should return a message (26 ms)
+  GET /health
+    × should return OK (5 ms)
+
+    Expected: "OK"
+    Received: "KO"
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+
+--- 5. Retour au vert après correction (/health -> 'OK') ---
+$ npm test
+PASS tests/app.test.js
+  GET /
+    √ should return a message (27 ms)
+  GET /health
+    √ should return OK (9 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total

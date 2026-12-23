@@ -22,8 +22,8 @@ DevOps-Labs/
 | # | Dossier | Titre du lab | Statut |
 |---|---------|--------------|--------|
 | 01 | [Lab01-Git/](Lab01-Git/) | Git pour l’ingénierie logicielle : commits atomiques, historique, GitHub, branches et merge | Approuvé |
-| 02 | [Lab02-Git-Collaboratif/](Lab02-Git-Collaboratif/) | Workflow Git Collaboratif : De la branche au Pull Request | En cours |
-| 03 | `Lab03-Git-Avance/` | Lab Git Avancé : Branches, Merge, Résolution de Conflits et Pull Requests | Non démarré |
+| 02 | [Lab02-Git-Collaboratif/](Lab02-Git-Collaboratif/) | Workflow Git Collaboratif : De la branche au Pull Request | Approuvé |
+| 03 | [Lab03-Git-Avance/](Lab03-Git-Avance/) | Lab Git Avancé : Branches, Merge, Résolution de Conflits et Pull Requests | En cours |
 | 04 | `Lab04-CI-GitHub-Actions/` | Maîtriser l'Intégration Continue avec GitHub Actions | Non démarré |
 | 05 | `Lab05-CICD-GitHub-Actions/` | Maîtriser le CI/CD avec GitHub Actions : Du Code au Déploiement | Non démarré |
 | 06 | `Lab06-Tests-CI/` | Automatisation des tests dans un pipeline CI avec GitHub Actions | Non démarré |

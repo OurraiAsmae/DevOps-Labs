@@ -1,0 +1,55 @@
+name: Lab 06 - Automated Testing & Coverage CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Lab06-Tests-CI/**'
+      - '.github/workflows/lab06-tests-ci.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'Lab06-Tests-CI/**'
+      - '.github/workflows/lab06-tests-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab06-Tests-CI/ci-testing-lab
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'Lab06-Tests-CI/ci-testing-lab/package-lock.json'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests (verbose + JUnit report)
+        run: npm test
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab06-test-report
+          path: Lab06-Tests-CI/ci-testing-lab/reports/junit.xml
+
+      - name: Run coverage (threshold >= 80%)
+        run: npm run test:coverage
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab06-coverage-report
+          path: Lab06-Tests-CI/ci-testing-lab/coverage/**

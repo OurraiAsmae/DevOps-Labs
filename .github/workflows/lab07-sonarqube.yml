@@ -1,0 +1,66 @@
+name: Lab 07 - SonarQube Code Quality Analysis
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'Lab07-SonarQube/**'
+      - '.github/workflows/lab07-sonarqube.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'Lab07-SonarQube/**'
+      - '.github/workflows/lab07-sonarqube.yml'
+  workflow_dispatch:
+
+jobs:
+  sonarqube:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab07-SonarQube/mon-app-qualite
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Cache SonarQube packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: Build, test and generate JaCoCo coverage report
+        run: mvn -B clean verify
+
+      - name: Upload JaCoCo coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab07-jacoco-report
+          path: Lab07-SonarQube/mon-app-qualite/target/site/jacoco/**
+
+      - name: Run SonarQube analysis (when SONAR_TOKEN and SONAR_HOST_URL are configured)
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        run: |
+          if [ -n "$SONAR_TOKEN" ] && [ -n "$SONAR_HOST_URL" ]; then
+            mvn -B sonar:sonar \
+              -Dsonar.projectKey=mon-app-qualite \
+              -Dsonar.host.url="$SONAR_HOST_URL"
+          else
+            echo "Information : SONAR_TOKEN (Secret) et/ou SONAR_HOST_URL (Variable) non configurés."
+            echo "Un runner cloud GitHub Actions ne peut pas joindre http://localhost:9000."
+            echo "Le build Maven, les tests JUnit 5 et le rapport JaCoCo ont été validés avec succès."
+          fi

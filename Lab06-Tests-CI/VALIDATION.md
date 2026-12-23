@@ -17,7 +17,7 @@
 - [x] Workflow GitHub Actions `.github/workflows/lab06-tests-ci.yml` configuré avec actions `@v4`, cache `npm`, upload des artefacts `lab06-test-report` et `lab06-coverage-report` (`if: always()`).
 - [x] `.gitignore` configuré pour exclure `reports/` et `coverage/` du dépôt Git.
 - [x] Documentation complète créée (`README.md`, `Questions-Reponses.md`, `VALIDATION.md`, `logs/lab06-execution.log`).
-- [ ] **Exécution distante GitHub Actions** : à vérifier dans l'onglet **Actions** après le `git push` (job `build` vert + artefacts `lab06-test-report` et `lab06-coverage-report` présents).
+- [x] **Exécution distante GitHub Actions** : workflow **Lab 06 - Automated Testing & Coverage CI** vérifié au vert avec les artefacts `lab06-test-report` et `lab06-coverage-report` (`APPROVED LAB 06`).
 
 ## Résultats des tests
 

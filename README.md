@@ -28,8 +28,8 @@ DevOps-Labs/
 | 05 | [Lab05-CICD-GitHub-Actions/](Lab05-CICD-GitHub-Actions/) | Maîtriser le CI/CD avec GitHub Actions : Du Code au Déploiement | Approuvé |
 | 06 | [Lab06-Tests-CI/](Lab06-Tests-CI/) | Automatisation des tests dans un pipeline CI avec GitHub Actions | Approuvé |
 | 07 | [Lab07-SonarQube/](Lab07-SonarQube/) | Analyse de la qualité du code avec SonarQube dans une chaîne CI/CD | Approuvé |
-| 08 | [Lab08-Docker-Intro/](Lab08-Docker-Intro/) | Lab d’introduction à Docker : création, exécution et gestion des conteneurs | En cours |
-| 09 | `Lab09-Dockerfile/` | Maîtriser la création d'images Docker avec Dockerfile | Non démarré |
+| 08 | [Lab08-Docker-Intro/](Lab08-Docker-Intro/) | Lab d’introduction à Docker : création, exécution et gestion des conteneurs | Approuvé |
+| 09 | [Lab09-Dockerfile/](Lab09-Dockerfile/) | Maîtriser la création d'images Docker avec Dockerfile | En cours |
 | 10 | `Lab10-Docker-Compose/` | Lab pratique : Docker Compose – Déploiement d’une application multi-conteneurs | Non démarré |
 | 11 | `Lab11-Docker-SpringBoot/` | Lab pratique : Containerisation d’une application Spring Boot avec Docker | Non démarré |
 | 12 | `Lab12-Docker-Microservices/` | Containerisation d'une Architecture Microservices avec Docker | Non démarré |

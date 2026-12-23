@@ -1,0 +1,49 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    networks:
+      - appnet
+    depends_on:
+      - api
+    environment:
+      - API_URL=http://api:5000
+
+  api:
+    build: ./api
+    ports:
+      - "5000:5000"
+    networks:
+      - appnet
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DB_HOST=db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=postgres
+
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      - POSTGRES_PASSWORD=secret
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
+
+volumes:
+  pgdata:
+    driver: local

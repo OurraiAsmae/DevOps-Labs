@@ -1,0 +1,27 @@
+=== Journal réel d'exécution — Lab 10 (2026-12-23) ===
+
+--- 1. Validation & Build multi-conteneurs ---
+$ docker compose config --quiet -> exit code: 0
+$ docker compose up -d --build
+  - db (postgres:15-alpine) : Healthy (5432/tcp interne uniquement)
+  - api (Python Flask + psycopg2) : Up (0.0.0.0:5000->5000/tcp)
+  - web (Node.js Express) : Up (0.0.0.0:8080->80/tcp)
+
+--- 2. Tests HTTP (Web, API et connexion PostgreSQL via DNS interne 'db') ---
+GET http://localhost:8080/       -> Hello from the Web container!
+GET http://localhost:5000/       -> {"message":"Hello from the API container!"}
+GET http://localhost:5000/hello  -> {"message":"Hello from updated API!"}
+GET http://localhost:5000/data   -> {"postgres_version":"PostgreSQL 15.20 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"}
+
+--- 3. Preuve de persistance du volume pgdata ---
+$ docker compose exec -T db psql -U postgres -c "CREATE TABLE IF NOT EXISTS test(id SERIAL PRIMARY KEY, name TEXT);" -> CREATE TABLE
+$ docker compose exec -T db psql -U postgres -c "INSERT INTO test(name) VALUES('Docker');" -> INSERT 0 1
+$ docker compose down && docker compose up -d
+$ docker compose exec -T db psql -U postgres -c "SELECT * FROM test;"
+ id |  name  
+----+--------
+  1 | Docker
+(1 row)
+
+--- 4. Nettoyage ---
+$ docker compose down --volumes --rmi local -> conteneurs, réseau appnet, volume pgdata et images locales supprimés.

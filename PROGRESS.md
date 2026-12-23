@@ -21,8 +21,8 @@ Document de référence (local uniquement, ignoré par `.gitignore`) : `devops_L
 | Lab 10 | Lab pratique : Docker Compose – Déploiement d’une application multi-conteneurs | 154–169 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `Lab10-Docker-Compose/` | APPROVED | Aucune |
 | Lab 11 | Lab pratique : Containerisation d’une application Spring Boot avec Docker | 169–183 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `Lab11-Docker-SpringBoot/` | APPROVED | Aucune |
 | Lab 12 | Containerisation d'une Architecture Microservices avec Docker | 184–204 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `Lab12-Docker-Microservices/` | APPROVED | Aucune |
-| Lab 13 | Maîtriser les Registres Docker : Docker Hub et GHCR | 204–218 | IN PROGRESS | NOT STARTED | NOT STARTED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | — | IN PROGRESS | Lecture PDF, image + workflow GHCR/Docker Hub, docs |
-| Lab 14 | Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker | 219–237 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
+| Lab 13 | Maîtriser les Registres Docker : Docker Hub et GHCR | 204–219 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `.github/workflows/lab13-registries.yml` | APPROVED | Docker Hub optionnel si compte perso |
+| Lab 14 | Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker | 219–237 | IN PROGRESS | NOT STARTED | NOT STARTED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | — | IN PROGRESS | Lecture PDF, app Spring Boot + CI/CD complet, docs |
 | Lab 15 | Introduction à Kubernetes : Pods, Deployments et Services | 238–251 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
 | Lab 16 | Déploiement d'une Application Spring Boot sur Kubernetes | 252–266 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
 | Lab 17 | Déploiement d'une Architecture Microservices sur Kubernetes | 267–284 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |

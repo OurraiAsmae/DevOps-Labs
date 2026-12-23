@@ -1,0 +1,20 @@
+=== Journal réel d'exécution — Lab 13 (2026-12-23) ===
+
+--- 1. Build local & Multi-tagging (même IMAGE ID partagé) ---
+$ docker build -t lab13-mon-app:dev Lab13-Docker-Registries/mon-app-devops
+$ docker tag lab13-mon-app:dev ghcr.io/ourraiasmae/mon-app-devops:1.0
+$ docker tag lab13-mon-app:dev ghcr.io/ourraiasmae/mon-app-devops:1.1
+$ docker tag lab13-mon-app:dev ghcr.io/ourraiasmae/mon-app-devops:latest
+
+ghcr.io/ourraiasmae/mon-app-devops:1.0      fc1f735b6f18   28.8MB content (102MB disk)
+ghcr.io/ourraiasmae/mon-app-devops:1.1      fc1f735b6f18   28.8MB content (102MB disk)
+ghcr.io/ourraiasmae/mon-app-devops:latest   fc1f735b6f18   28.8MB content (102MB disk)
+
+--- 2. Test HTTP local & nettoyage ---
+$ docker run -d --name lab13-test -p 8080:80 ghcr.io/ourraiasmae/mon-app-devops:1.1
+HTTP 200 -> <h1>Mon App DevOps — Image publiée sur GHCR / Docker Hub (v1.1)</h1>
+$ docker rm -f lab13-test && docker rmi ... -> nettoyé proprement.
+
+--- 3. Publication automatisée vers GHCR via GitHub Actions ---
+Workflow : .github/workflows/lab13-registries.yml
+Actions : docker/login-action@v3 (ghcr.io + GITHUB_TOKEN), push tags 1.0/1.1/latest/sha, docker rmi + docker pull + test curl.

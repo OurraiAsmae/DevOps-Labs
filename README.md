@@ -33,8 +33,8 @@ DevOps-Labs/
 | 10 | [Lab10-Docker-Compose/](Lab10-Docker-Compose/) | Lab pratique : Docker Compose – Déploiement d’une application multi-conteneurs | Terminé |
 | 11 | [Lab11-Docker-SpringBoot/](Lab11-Docker-SpringBoot/) | Lab pratique : Containerisation d’une application Spring Boot avec Docker | Terminé |
 | 12 | [Lab12-Docker-Microservices/](Lab12-Docker-Microservices/) | Containerisation d'une Architecture Microservices avec Docker | Terminé |
-| 13 | [Lab13-Docker-Registries/](Lab13-Docker-Registries/) | Maîtriser les Registres Docker : Docker Hub et GHCR | En cours |
-| 14 | `Lab14-Pipeline-CICD-Complet/` | Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker | Non démarré |
+| 13 | [Lab13-Docker-Registries/](Lab13-Docker-Registries/) | Maîtriser les Registres Docker : Docker Hub et GHCR | Terminé |
+| 14 | [Lab14-Pipeline-CICD-Complet/](Lab14-Pipeline-CICD-Complet/) | Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker | En cours |
 | 15 | `Lab15-Kubernetes-Intro/` | Introduction à Kubernetes : Pods, Deployments et Services | Non démarré |
 | 16 | `Lab16-K8s-SpringBoot/` | Déploiement d'une Application Spring Boot sur Kubernetes | Non démarré |
 | 17 | `Lab17-K8s-Microservices/` | Déploiement d'une Architecture Microservices sur Kubernetes | Non démarré |

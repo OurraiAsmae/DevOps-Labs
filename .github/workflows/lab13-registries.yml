@@ -1,0 +1,46 @@
+name: Lab 13 - Publish Docker Image to GHCR
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Lab13-Docker-Registries/**'
+      - '.github/workflows/lab13-registries.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-ghcr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push tags (1.0, 1.1, latest, sha) to GHCR
+        run: |
+          IMAGE="ghcr.io/ourraiasmae/mon-app-devops"
+          docker build -t "$IMAGE:1.0" -t "$IMAGE:1.1" -t "$IMAGE:latest" -t "$IMAGE:${GITHUB_SHA::7}" Lab13-Docker-Registries/mon-app-devops
+          docker push "$IMAGE:1.0"
+          docker push "$IMAGE:1.1"
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:${GITHUB_SHA::7}"
+
+      - name: Verify local removal and clean pull from GHCR
+        run: |
+          IMAGE="ghcr.io/ourraiasmae/mon-app-devops"
+          docker rmi "$IMAGE:1.0" "$IMAGE:1.1" "$IMAGE:latest" "$IMAGE:${GITHUB_SHA::7}"
+          docker pull "$IMAGE:1.1"
+          docker run -d --name test-pull -p 8080:80 "$IMAGE:1.1"
+          sleep 2
+          curl -fsS http://localhost:8080 | grep "Mon App DevOps"
+          docker rm -f test-pull

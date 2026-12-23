@@ -1,0 +1,39 @@
+================ LAB 18 : CONFIGMAPS & SECRETS ================
+Environnement : Minikube v1.28.3 / kubectl v1.36.1
+Namespace : lab18-config
+
+1. Création du Namespace, des ConfigMaps (YAML + fichier), du Secret (CLI) et du Deployment :
+namespace/lab18-config created
+configmap/app-config-file created
+configmap/app-properties created
+secret/db-credentials created
+deployment.apps/spring-boot-demo created
+Waiting for deployment "spring-boot-demo" rollout to finish: 0 of 1 updated replicas are available...
+deployment "spring-boot-demo" successfully rolled out
+
+2. Vérification de l'injection des variables d'environnement (envFrom ConfigMap + valueFrom Secret) :
+AVANT PATCH (spring-boot-demo-b9bd5895f-5hxcb):
+APP_MESSAGE=Bonjour depuis ConfigMap YAML!
+APP_ENVIRONMENT=staging
+SPRING_DATASOURCE_USERNAME=dbuser
+SECRET_INJECTED=OK
+
+3. Vérification du montage du ConfigMap en tant que fichier (/config/application.properties) :
+Mounted ConfigMap file (/config/application.properties):
+app.message=Bonjour depuis fichier ConfigMap!
+app.environment=production
+
+4. Modification à chaud du ConfigMap (patch) + redémarrage contrôlé sans rebuild d'image :
+configmap/app-config-file patched
+deployment.apps/spring-boot-demo restarted
+Waiting for deployment "spring-boot-demo" rollout to finish: 1 old replicas are pending termination...
+deployment "spring-boot-demo" successfully rolled out
+
+5. Vérification dans le nouveau Pod (spring-boot-demo-7bfb79766d-gqtjb) :
+APRES PATCH + ROLLOUT RESTART (spring-boot-demo-7bfb79766d-gqtjb):
+APP_MESSAGE=Message mis a jour a chaud sans rebuild!
+app.message=Bonjour depuis fichier ConfigMap!
+app.environment=production
+
+6. Nettoyage complet :
+namespace "lab18-config" deleted

@@ -9,8 +9,8 @@ Document de référence (local uniquement, ignoré par `.gitignore`) : `devops_L
 
 | Lab | Titre du lab | Pages PDF | Implémentation | Tests | Documentation | Dépôt GitHub | Branche | Commit / PR | Approbation | Tâches restantes |
 |-----|--------------|-----------|----------------|-------|---------------|--------------|---------|-------------|-------------|------------------|
-| Lab 1 | Git pour l’ingénierie logicielle : commits atomiques, historique, GitHub, branches et merge | 1–23 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `b17c819` (`3af9fb0`, `7d655f0`, `b17c819`) | WAITING FOR APPROVAL | Attente d'approbation utilisateur (`APPROVED LAB 01`) |
-| Lab 2 | Workflow Git Collaboratif : De la branche au Pull Request | 23–39 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | En attente d'approbation Lab 1 |
+| Lab 1 | Git pour l’ingénierie logicielle : commits atomiques, historique, GitHub, branches et merge | 1–23 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `0508f95` | APPROVED | Aucune |
+| Lab 2 | Workflow Git Collaboratif : De la branche au Pull Request | 23–39 | IN PROGRESS | NOT STARTED | NOT STARTED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | — | NOT STARTED | Lecture PDF, implémentation, tests, documentation, PR |
 | Lab 3 | Lab Git Avancé : Branches, Merge, Résolution de Conflits et Pull Requests | 40–51 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
 | Lab 4 | Maîtriser l'Intégration Continue avec GitHub Actions | 52–70 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
 | Lab 5 | Maîtriser le CI/CD avec GitHub Actions : Du Code au Déploiement | 71–88 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |

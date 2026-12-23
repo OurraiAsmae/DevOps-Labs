@@ -8,12 +8,11 @@ Ce fichier définit les règles obligatoires pour tout assistant IA (Antigravity
 - Ne pas répéter le travail déjà complété et vérifié.
 - Ne pas analyser l'intégralité du PDF (`devops_Lab_Instructions.pdf`, 315 pages) : lire uniquement la section correspondant au lab en cours (voir plages de pages dans `PROGRESS.md`).
 
-## 2. Règle stricte — Un seul lab à la fois (Approval Gate)
+## 2. Mode d'exécution (Autonome — Labs 10 à 19)
 
-- Travailler exclusivement sur **un seul lab à la fois**, dans l'ordre du PDF.
-- Ne jamais démarrer le lab suivant sans l'approbation explicite de l'utilisateur : `APPROVED LAB XX`.
-- Ne jamais interpréter un test réussi, un push GitHub ou l'approbation d'une commande terminal comme l'approbation du lab entier.
-- Mettre à jour `PROGRESS.md` à chaque jalon important et passer le statut à `WAITING FOR APPROVAL` une fois le lab techniquement complet et poussé.
+- Autorisation complète accordée par l'utilisateur le 2026-12-23 pour enchaîner les Labs 10 à 19 de manière autonome dans l'ordre du PDF, sans pause d'approbation entre les labs.
+- Interrompre l'utilisateur uniquement en cas de blocage obligatoire (authentification/2FA, identifiants indisponibles, coûts financiers, protection de branche obligatoire).
+- Mettre à jour `PROGRESS.md`, commiter et pousser chaque lab individuellement sur `https://github.com/OurraiAsmae/DevOps-Labs`.
 
 ## 3. Organisation du workspace
 

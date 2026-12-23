@@ -19,8 +19,8 @@
 - [x] Conflit de fusion réel déclenché sur `app.js` (`UU`), résolu en conservant les deux fonctions, testé et committé (`cda6a55`).
 - [x] Amélioration de revue de code appliquée (commentaires JSDoc ajoutés, commit `3496628`).
 - [x] Documentation complète créée (`README.md`, `Questions-Reponses.md`, `VALIDATION.md`, `logs/lab02-execution.log`).
-- [ ] **Pull Request sur GitHub** : création, revue finale, approbation et fusion (`Create a merge commit`) à effectuer par l'utilisateur sur GitHub (aucune approbation ni fusion fabriquée).
-- [ ] **Nettoyage post-merge** : suppression des branches `feature/salutation` et `feature/compteur` (sur GitHub et en local avec `git branch -d`) après fusion de la PR.
+- [x] **Pull Request sur GitHub** : PR #1 (`feature/salutation` → `main`) créée, relue et fusionnée (`ad10f27` — *Merge pull request #1 from OurraiAsmae/feature/salutation*).
+- [x] **Nettoyage local post-merge** : retour sur `main`, `git pull origin main` (`d381581..ad10f27`), suppression de la branche locale `feature/salutation` (`git branch -d`), et vérification `node app.js` sur `main` (`Bonjour, Alice !` / `Nombre de mots : 3`).
 
 ## Résultats des tests
 

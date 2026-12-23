@@ -1,0 +1,50 @@
+================ LAB 19 : VOLUMES, PV, PVC & STORAGECLASS ================
+Environnement : Minikube v1.28.3 / kubectl v1.36.1
+Namespace : lab19-storage
+
+1. Vérification de la StorageClass par défaut sur Minikube :
+NAME                 PROVISIONER                RECLAIMPOLICY   VOLUMEBINDINGMODE   ALLOWVOLUMEEXPANSION   AGE
+standard (default)   k8s.io/minikube-hostpath   Delete          Immediate           false                  4d1h
+
+2. Création du PV statique (5Gi, Retain, manual), du PVC statique (pvc-mysql) et du PVC dynamique (pvc-dynamic-standard, 3Gi, StorageClass standard) :
+namespace/lab19-storage created
+persistentvolume/pv-mysql-lab19 created
+persistentvolumeclaim/pvc-mysql created
+persistentvolumeclaim/pvc-dynamic-standard created
+
+3. Vérification des états (Bound) :
+NAME             CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                     STORAGECLASS   REASON   AGE
+pv-mysql-lab19   5Gi        RWO            Retain           Bound    lab19-storage/pvc-mysql   manual                  0s
+
+NAME                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+pvc-dynamic-standard   Bound    pvc-ec311109-f14d-4813-bcb4-c274e1096d43   3Gi        RWO            standard       0s
+pvc-mysql              Bound    pv-mysql-lab19                             5Gi        RWO            manual         0s
+
+4. Preuve de persistance sur PVC après suppression du Pod :
+pod/writer-pod created
+pod/writer-pod condition met
+Logs writer-pod:
+1,Laptop,1200
+2,Mouse,25
+pod "writer-pod" deleted from lab19-storage namespace
+
+pod/reader-pod created
+pod/reader-pod condition met
+Logs reader-pod (APRES suppression de writer-pod):
+1,Laptop,1200
+2,Mouse,25
+
+5. Validation server-side dry-run du Deployment + Service MySQL (avec PVC + Secret) :
+deployment.apps/mysql-deploy created (server dry run)
+service/mysql-service created (server dry run)
+
+6. Nettoyage complet (namespace + PV statique) et vérification du cluster :
+namespace "lab19-storage" deleted
+persistentvolume "pv-mysql-lab19" deleted
+
+NAME              STATUS   AGE
+churn-mlops       Active   4d1h
+default           Active   4d1h
+kube-node-lease   Active   4d1h
+kube-public       Active   4d1h
+kube-system       Active   4d1h

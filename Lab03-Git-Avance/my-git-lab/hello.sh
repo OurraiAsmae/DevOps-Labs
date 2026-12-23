@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 function say_message() {
-  echo "Bonjour du Lab!"
+  echo "Au revoir du Lab – version Goodbye"
 }

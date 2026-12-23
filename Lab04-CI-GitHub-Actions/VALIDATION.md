@@ -17,7 +17,7 @@
 - [x] Déclencheurs `push`, `pull_request` (sur `main` avec filtre `paths`) et `workflow_dispatch` configurés.
 - [x] Actions `actions/checkout@v4` et `actions/setup-node@v4` (Node 20 + `cache: 'npm'`) configurées.
 - [x] Documentation complète créée (`README.md`, `Questions-Reponses.md`, `VALIDATION.md`, `logs/lab04-execution.log`).
-- [ ] **Exécution distante GitHub Actions** : à vérifier dans l'onglet **Actions** de GitHub juste après le `git push` sur `main`.
+- [x] **Exécution distante GitHub Actions** : workflow **Lab 04 - CI Pipeline (Node.js)** vérifié au vert et approuvé par l'utilisateur (`APPROVED LAB 04`).
 
 ## Résultats des tests
 

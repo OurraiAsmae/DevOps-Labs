@@ -1,0 +1,80 @@
+=== Journal réel d'exécution — Lab 03 (2026-12-23) ===
+
+--- 1. Partie principale : git-advanced-lab ---
+Branches créées depuis develop : feature-A (191d145), feature-B (7ea9ee6)
+Permissions exécutables Git : mode 100755 (git update-index --chmod=+x)
+
+Merge --no-ff feature-A -> develop : f44f64f (merge(lab03): intégration de feature-A)
+
+Merge feature-B -> develop (conflit réel) :
+Auto-merging Lab03-Git-Avance/git-advanced-lab/greetA.sh
+CONFLICT (add/add): Merge conflict in Lab03-Git-Avance/git-advanced-lab/greetA.sh
+Automatic merge failed; fix conflicts and then commit the result.
+Status : AA Lab03-Git-Avance/git-advanced-lab/greetA.sh
+
+Marqueurs observés :
+#!/usr/bin/env bash
+<<<<<<< HEAD
+function greet() { echo "Bonjour depuis feature A!"; }
+=======
+function greet() { echo "Bonjour depuis feature B!"; }
+>>>>>>> feature-B
+
+Résolution committée : 4488375 (fix(lab03): résolution du conflit sur greetA.sh – combinaison des messages)
+Test script ajouté : 0daf294 (test_greet.sh + .gitattributes LF)
+
+--- 2. Exercice final : my-git-lab ---
+Base hello.sh sur develop : 27ca08a
+Branches créées : feat-hello (e640727), feat-goodbye (8ab890c)
+Merge --no-ff feat-hello -> develop : fb1da16
+
+Merge feat-goodbye -> develop (conflit réel) :
+Auto-merging Lab03-Git-Avance/my-git-lab/hello.sh
+CONFLICT (content): Merge conflict in Lab03-Git-Avance/my-git-lab/hello.sh
+Status : UU Lab03-Git-Avance/my-git-lab/hello.sh
+
+Résolution avec argument $1 : 536be9a
+Test script ajouté : 6d78ca4 (test_hello.sh)
+
+--- 3. Tests réels exécutés avec Git Bash ---
+$ bash Lab03-Git-Avance/git-advanced-lab/greetA.sh
+Bonjour depuis feature A et B!
+
+$ bash Lab03-Git-Avance/git-advanced-lab/test_greet.sh
+Bonjour depuis feature A et B!
+
+$ bash Lab03-Git-Avance/my-git-lab/hello.sh hello
+Bonjour du Lab – version Hello
+
+$ bash Lab03-Git-Avance/my-git-lab/hello.sh goodbye
+Au revoir du Lab – version Goodbye
+
+$ bash Lab03-Git-Avance/my-git-lab/test_hello.sh
+Test hello   : Bonjour du Lab – version Hello
+Test goodbye : Au revoir du Lab – version Goodbye
+ALL TESTS PASSED
+
+--- 4. Graphe Git final sur develop ---
+* 6d78ca4 (HEAD -> develop) test(lab03): ajout de test_hello.sh pour valider hello et goodbye
+*   536be9a fix(lab03): résolution du conflit sur hello.sh – gestion de l'argument
+|\  
+| * 8ab890c (feat-goodbye) feat(lab03): version Goodbye dans feat-goodbye
+* |   fb1da16 merge(lab03): intégration de feat-hello dans develop
+|\ \  
+| |/  
+|/|   
+| * e640727 (feat-hello) feat(lab03): version Hello dans feat-hello
+|/  
+* 27ca08a feat(lab03): ajout initial de my-git-lab/hello.sh
+* 0daf294 test(lab03): ajout de test_greet.sh et règle LF pour scripts bash
+*   4488375 fix(lab03): résolution du conflit sur greetA.sh – combinaison des messages
+|\  
+| * 7ea9ee6 (feature-B) feat(lab03): modification de greetA.sh dans feature-B
+* |   f44f64f merge(lab03): intégration de feature-A
+|\ \  
+| |/  
+|/|   
+| * 191d145 (feature-A) feat(lab03): ajout de greetA.sh dans feature-A
+|/  
+* 0c73567 chore(lab03): initial commit – ajout du README git-advanced-lab
+* 78c27a5 (main) docs: mark Lab 2 approved and start Lab 3

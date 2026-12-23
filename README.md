@@ -31,8 +31,8 @@ DevOps-Labs/
 | 08 | [Lab08-Docker-Intro/](Lab08-Docker-Intro/) | Lab d’introduction à Docker : création, exécution et gestion des conteneurs | Approuvé |
 | 09 | [Lab09-Dockerfile/](Lab09-Dockerfile/) | Maîtriser la création d'images Docker avec Dockerfile | Approuvé |
 | 10 | [Lab10-Docker-Compose/](Lab10-Docker-Compose/) | Lab pratique : Docker Compose – Déploiement d’une application multi-conteneurs | Terminé |
-| 11 | [Lab11-Docker-SpringBoot/](Lab11-Docker-SpringBoot/) | Lab pratique : Containerisation d’une application Spring Boot avec Docker | En cours |
-| 12 | `Lab12-Docker-Microservices/` | Containerisation d'une Architecture Microservices avec Docker | Non démarré |
+| 11 | [Lab11-Docker-SpringBoot/](Lab11-Docker-SpringBoot/) | Lab pratique : Containerisation d’une application Spring Boot avec Docker | Terminé |
+| 12 | [Lab12-Docker-Microservices/](Lab12-Docker-Microservices/) | Containerisation d'une Architecture Microservices avec Docker | En cours |
 | 13 | `Lab13-Docker-Registries/` | Maîtriser les Registres Docker : Docker Hub et GHCR | Non démarré |
 | 14 | `Lab14-Pipeline-CICD-Complet/` | Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker | Non démarré |
 | 15 | `Lab15-Kubernetes-Intro/` | Introduction à Kubernetes : Pods, Deployments et Services | Non démarré |

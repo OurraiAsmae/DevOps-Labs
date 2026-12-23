@@ -19,8 +19,8 @@ Document de référence (local uniquement, ignoré par `.gitignore`) : `devops_L
 | Lab 8 | Lab d’introduction à Docker : création, exécution et gestion des conteneurs | 123–136 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `d36f0ca` (`Lab08-Docker-Intro/`) | APPROVED | Aucune |
 | Lab 9 | Maîtriser la création d'images Docker avec Dockerfile | 136–154 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `2de987c` (`Lab09-Dockerfile/`) | APPROVED | Aucune |
 | Lab 10 | Lab pratique : Docker Compose – Déploiement d’une application multi-conteneurs | 154–169 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `Lab10-Docker-Compose/` | APPROVED | Aucune |
-| Lab 11 | Lab pratique : Containerisation d’une application Spring Boot avec Docker | 169–183 | IN PROGRESS | NOT STARTED | NOT STARTED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | — | IN PROGRESS | Lecture PDF, app Spring Boot + Dockerfile multi-stage, tests, docs |
-| Lab 12 | Containerisation d'une Architecture Microservices avec Docker | 184–203 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
+| Lab 11 | Lab pratique : Containerisation d’une application Spring Boot avec Docker | 169–183 | COMPLETED | COMPLETED | COMPLETED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | `Lab11-Docker-SpringBoot/` | APPROVED | Aucune |
+| Lab 12 | Containerisation d'une Architecture Microservices avec Docker | 184–203 | IN PROGRESS | NOT STARTED | NOT STARTED | https://github.com/OurraiAsmae/DevOps-Labs | `main` | — | IN PROGRESS | Lecture PDF, 3 microservices + docker-compose, tests, docs |
 | Lab 13 | Maîtriser les Registres Docker : Docker Hub et GHCR | 204–218 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
 | Lab 14 | Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker | 219–237 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |
 | Lab 15 | Introduction à Kubernetes : Pods, Deployments et Services | 238–251 | NOT STARTED | NOT STARTED | NOT STARTED | — | — | — | NOT STARTED | — |

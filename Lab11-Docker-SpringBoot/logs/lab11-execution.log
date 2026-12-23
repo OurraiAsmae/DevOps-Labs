@@ -1,0 +1,19 @@
+=== Journal réel d'exécution — Lab 11 (2026-12-23) ===
+
+--- 1. Build multi-stage (maven:3.9-eclipse-temurin-17 -> eclipse-temurin:17-jre-alpine) ---
+$ docker build -t lab11-spring-boot-demo:2.0 .
+Maven BUILD SUCCESS (Spring Boot 3.2.5, Java 17, demo-0.0.1-SNAPSHOT.jar)
+Image finale : lab11-spring-boot-demo:2.0 (6db90fdda556, content 88.4MB, disk 303MB)
+
+--- 2. Exécution avec valeur par défaut (GREETING=Bonjour) ---
+$ docker run -d --name lab11-spring-demo -p 8080:8080 lab11-spring-boot-demo:2.0
+GET http://localhost:8080/hello -> Bonjour depuis Spring Boot!
+GET http://localhost:8080/greet -> Bonjour depuis Spring Boot!
+
+--- 3. Exécution avec surcharge -e GREETING=Salut ---
+$ docker run -d --name lab11-spring-demo -p 8080:8080 -e GREETING=Salut lab11-spring-boot-demo:2.0
+GET http://localhost:8080/greet -> Salut depuis Spring Boot!
+Logs Spring Boot : Tomcat started on port 8080 (http), Started DemoApplication in 1.965 seconds
+
+--- 4. Nettoyage ---
+Conteneur lab11-spring-demo et image lab11-spring-boot-demo:2.0 supprimés.

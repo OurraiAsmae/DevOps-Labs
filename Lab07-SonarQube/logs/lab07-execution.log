@@ -1,0 +1,25 @@
+=== Journal réel d'exécution — Lab 07 (2026-12-23) ===
+
+--- 1. Environnement ---
+Docker Engine  : 29.9.2 (RAM : 16 Go)
+Docker Compose : v5.6.1
+JDK local      : javac 21.0.13.0.3
+Maven local    : non installé nativement (exécuté en CI GitHub Actions avec JDK 17)
+
+--- 2. Validation Docker Compose (sonarqube-lab/docker-compose.yml) ---
+$ docker compose -f Lab07-SonarQube/sonarqube-lab/docker-compose.yml config --quiet
+exit code: 0
+
+--- 3. Compilation et exécution locale de App.java ---
+$ javac -d <tmp> Lab07-SonarQube/mon-app-qualite/src/main/java/com/example/App.java
+(exit code 0)
+$ java -cp <tmp> com.example.App
+Bonjour
+Au revoir
+
+--- 4. Pipeline CI GitHub Actions (.github/workflows/lab07-sonarqube.yml) ---
+- Checkout avec fetch-depth: 0
+- JDK 17 Temurin + cache Maven & ~/.sonar/cache
+- mvn -B clean verify (compilation + tests JUnit 5 + couverture JaCoCo)
+- Upload artefact lab07-jacoco-report
+- Exécution conditionnelle de mvn sonar:sonar si SONAR_TOKEN et SONAR_HOST_URL sont configurés

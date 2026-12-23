@@ -1,0 +1,40 @@
+=== Journal réel d'exécution — Lab 09 (2026-12-23) ===
+
+--- 1. Build image v1.0 (avec .dockerignore) ---
+$ docker build -t lab09-ma-application:1.0 .
+[internal] load .dockerignore : 370B
+[internal] load build context : 487B
+FROM python:3.11-slim (Python 3.11.18)
+Image construite : lab09-ma-application:1.0 (598d52fee193, content 51.4MB, disk 212MB)
+
+--- 2. Tagging & gestion d'images ---
+$ docker tag lab09-ma-application:1.0 lab09-ma-application:stable
+$ docker rmi lab09-ma-application:stable -> Untagged: lab09-ma-application:stable
+
+--- 3. Exécution & tests HTTP v1.0 (8080:5000) ---
+$ docker run -d -p 8080:5000 --name lab09-conteneur-v1 lab09-ma-application:1.0
+GET /       -> Hello, Docker! Version 1.0
+GET /health -> OK
+docker logs -> 172.17.0.1 "GET / HTTP/1.1" 200 / "GET /health HTTP/1.1" 200
+$ docker rm -f lab09-conteneur-v1
+
+--- 4. Modification code & rebuild v1.1 (démonstration du cache Docker) ---
+$ docker build -t lab09-ma-application:1.1 .
+#6 [2/5] WORKDIR /app -> CACHED
+#7 [3/5] COPY requirements.txt . -> CACHED
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt && rm -rf /root/.cache/pip -> CACHED
+#9 [5/5] COPY . . -> DONE 0.0s
+Temps total export : 1.2s
+
+--- 5. Exécution & tests HTTP v1.1 (-e APP_VERSION=1.1) ---
+$ docker run -d -p 8080:5000 -e APP_VERSION=1.1 --name lab09-conteneur-v2 lab09-ma-application:1.1
+GET /       -> Hello, Docker Optimisé! Version 1.1
+GET /health -> OK
+$ docker rm -f lab09-conteneur-v2
+
+--- 6. Inspection des couches (docker history) & nettoyage ---
+12.3kB  COPY . .
+18.4MB  RUN pip install --no-cache-dir -r requirements.txt && rm -rf /root/.cache/pip
+12.3kB  COPY requirements.txt .
+8.19kB  WORKDIR /app
+Images lab09-ma-application:1.0 et 1.1 supprimées proprement.

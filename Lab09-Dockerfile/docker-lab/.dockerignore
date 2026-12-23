@@ -1,0 +1,29 @@
+# Fichiers de développement
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environnements virtuels et secrets
+venv/
+.env
+.env.*
+
+# Fichiers de configuration locaux
+*.local
+
+# Fichiers de test
+tests/
+*.test.py
+
+# Fichiers de documentation
+README.md
+*.md
+
+# Fichiers Docker
+Dockerfile
+.dockerignore
+
+# Fichiers de versioning
+.git/
+.gitignore

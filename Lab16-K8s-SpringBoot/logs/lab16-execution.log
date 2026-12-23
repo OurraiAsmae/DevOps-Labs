@@ -1,0 +1,21 @@
+=== Journal réel d'exécution — Lab 16 sur Minikube v1.28.3 (2026-12-23) ===
+
+--- 1. Validation serveur des manifestes Spring Boot ---
+deployment.apps/spring-boot-deployment created (server dry run)
+service/spring-boot-service created (server dry run)
+
+--- 2. Scaling (2 -> 5 -> 2) & Rolling Update ---
+deployment.apps/spring-boot-demo created (2/2 Running)
+kubectl scale --replicas=5 -> 5/5 Running
+kubectl scale --replicas=2 -> 2/2 Running
+kubectl set env APP_VERSION=v2 -> rolling update zero-downtime completed
+
+--- 3. Simulation version cassée (v3-broken) & Rollback ---
+kubectl set image -> nginx:nonexistent-v3-broken
+spring-boot-demo-58fb8465bb-897g4   1/1   Running
+spring-boot-demo-58fb8465bb-snddn   1/1   Running
+spring-boot-demo-9d7787656-rg82x    0/1   ErrImagePull
+kubectl rollout undo -> deployment.apps/spring-boot-demo rolled back & successfully rolled out
+kubectl rollout history -> REVISION 1, 3, 4
+kubectl get events -> Pulling, Warning Failed (ErrImagePull / ImagePullBackOff), SuccessfulDelete
+namespace "lab16-k8s" deleted

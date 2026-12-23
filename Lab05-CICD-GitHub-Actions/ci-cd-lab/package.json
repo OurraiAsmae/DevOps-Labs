@@ -1,0 +1,19 @@
+{
+  "name": "ci-cd-lab",
+  "version": "1.0.0",
+  "description": "Application Express.js simple pour le Lab 5 CI/CD GitHub Actions",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "jest"
+  },
+  "author": "OurraiAsmae",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

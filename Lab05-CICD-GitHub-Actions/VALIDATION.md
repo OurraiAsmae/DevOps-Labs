@@ -18,7 +18,7 @@
 - [x] Partage d'artefact configuré (`actions/upload-artifact@v4` / `actions/download-artifact@v4`, `lab05-build-info`).
 - [x] Accès sécurisé au secret `DEPLOY_TOKEN` configuré avec `env: DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}`.
 - [x] Documentation complète créée (`README.md`, `Questions-Reponses.md`, `VALIDATION.md`, `logs/lab05-execution.log`).
-- [ ] **Exécution distante GitHub Actions** : à vérifier dans l'onglet **Actions** après le `git push` (3 jobs verts : `build`, `test`, `deploy`, et artefact `lab05-build-info` téléchargeable).
+- [x] **Exécution distante GitHub Actions** : workflow **Lab 05 - CI/CD Pipeline (Express.js)** vérifié au vert (3 jobs `build`, `test`, `deploy` + secret `DEPLOY_TOKEN`) et approuvé (`APPROVED LAB 05`).
 
 ## Résultats des tests
 

@@ -30,7 +30,7 @@
 ### Publication GitHub et Pull Request
 - [x] Documentation complète créée (`README.md`, `Questions-Reponses.md`, `VALIDATION.md`, `logs/lab03-execution.log`).
 - [x] Branches `main`, `develop`, `feature-A`, `feature-B`, `feat-hello`, `feat-goodbye` poussées sur GitHub.
-- [ ] **Pull Request `develop` → `main`** : création, revue et fusion (**Create a merge commit**) à effectuer par l'utilisateur sur GitHub.
+- [x] **Pull Request `develop` → `main`** : fusionnée sur GitHub (`52efc49`) et synchronisée sur `main` local (`git pull origin main`).
 
 ## Résultats des tests
 

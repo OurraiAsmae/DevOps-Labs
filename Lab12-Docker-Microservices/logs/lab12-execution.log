@@ -1,0 +1,26 @@
+=== Journal réel d'exécution — Lab 12 (2026-12-23) ===
+
+--- 1. Build & démarrage des 3 microservices Spring Boot 3.2.5 ---
+$ docker compose up -d --build
+  - user-service-container    : Up (0.0.0.0:8081->8081/tcp)
+  - product-service-container : Up (0.0.0.0:8082->8082/tcp)
+  - order-service-container   : Up (0.0.0.0:8083->8083/tcp)
+  - Réseau dédié              : microservices-lab_microservices-net (bridge)
+
+--- 2. Variables d'environnement vérifiées dans order-service ---
+$ docker exec order-service-container env | Select-String SERVICE_URL
+PRODUCT_SERVICE_URL=http://product-service-container:8082
+USER_SERVICE_URL=http://user-service-container:8081
+
+--- 3. Tests REST E2E inter-services ---
+POST http://localhost:8081/api/users    -> {"id":1,"name":"Jean Dupont","email":"jean@example.com"}
+POST http://localhost:8082/api/products -> {"id":1,"name":"Ordinateur Portable","price":1200.0}
+POST http://localhost:8083/api/orders   -> {"id":1,"userId":1,"productId":1,"createdAt":"2026-12-23T07:43:11.17926928"}
+
+--- 4. Test d'isolation de panne (arrêt de product-service-container) ---
+$ docker stop product-service-container
+GET  http://localhost:8081/api/users  -> HTTP 200 (user-service toujours opérationnel)
+POST http://localhost:8083/api/orders -> HTTP 400 Bad Request (échec contrôlé attendu)
+
+--- 5. Nettoyage ---
+$ docker compose down --rmi local -> 3 conteneurs, réseau et 3 images locales supprimés.

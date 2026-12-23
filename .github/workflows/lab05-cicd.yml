@@ -1,0 +1,126 @@
+name: Lab 05 - CI/CD Pipeline (Express.js)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Lab05-CICD-GitHub-Actions/**'
+      - '.github/workflows/lab05-cicd.yml'
+  pull_request:
+    paths:
+      - 'Lab05-CICD-GitHub-Actions/**'
+      - '.github/workflows/lab05-cicd.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab05-CICD-GitHub-Actions/ci-cd-lab
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'Lab05-CICD-GitHub-Actions/ci-cd-lab/package-lock.json'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check syntax
+        run: node --check app.js
+
+      - name: Create Build Artifact
+        run: |
+          echo "Build ID: ${{ github.run_id }}" > build-info.txt
+          echo "Node Version: $(node -v)" >> build-info.txt
+          cat build-info.txt
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab05-build-info
+          path: Lab05-CICD-GitHub-Actions/ci-cd-lab/build-info.txt
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    defaults:
+      run:
+        working-directory: Lab05-CICD-GitHub-Actions/ci-cd-lab
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: lab05-build-info
+          path: Lab05-CICD-GitHub-Actions/ci-cd-lab
+
+      - name: Display Build Info
+        run: cat build-info.txt
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'Lab05-CICD-GitHub-Actions/ci-cd-lab/package-lock.json'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Verify Secret Access
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -n "$DEPLOY_TOKEN" ]; then
+            echo "Le secret DEPLOY_TOKEN est configuré et accessible de manière sécurisée."
+          else
+            echo "Information : le secret DEPLOY_TOKEN n'est pas encore défini dans Settings > Secrets and variables > Actions (mode simulation)."
+          fi
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    defaults:
+      run:
+        working-directory: Lab05-CICD-GitHub-Actions/ci-cd-lab
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'Lab05-CICD-GitHub-Actions/ci-cd-lab/package-lock.json'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Simulate Deployment
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          echo "Déploiement de la version ${{ github.sha }}"
+          test -n "$DEPLOY_TOKEN" && echo "Authentification par secret DEPLOY_TOKEN active." || echo "Déploiement simulé sans secret configuré."
+          echo "Application déployée avec succès !"
+          echo "=== Fichier de version ==="
+          echo "Commit: ${{ github.sha }}" > version.txt
+          echo "Date: $(date -u)" >> version.txt
+          cat version.txt

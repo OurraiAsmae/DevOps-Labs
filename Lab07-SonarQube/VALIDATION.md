@@ -16,7 +16,7 @@
 - [x] Tests JUnit 5 (`AppTest.java`) écrits et configurés pour s'exécuter avec JaCoCo en CI.
 - [x] Workflow GitHub Actions `.github/workflows/lab07-sonarqube.yml` créé (`fetch-depth: 0`, JDK 17, caches Maven/Sonar, `mvn -B clean verify`, artefact `lab07-jacoco-report`, analyse SonarQube conditionnée par `SONAR_TOKEN` et `SONAR_HOST_URL`).
 - [x] Documentation complète créée (`README.md`, `Questions-Reponses.md`, `VALIDATION.md`, `logs/lab07-execution.log`).
-- [ ] **Exécution distante GitHub Actions** : à vérifier dans l'onglet **Actions** après push (`mvn -B clean verify` + artefact `lab07-jacoco-report`).
+- [x] **Exécution distante GitHub Actions** : workflow **Lab 07 - SonarQube Code Quality Analysis** vérifié au vert (`mvn -B clean verify` + artefact `lab07-jacoco-report`) et approuvé (`APPROVED LAB 07`).
 - [ ] **Instance locale SonarQube (`http://localhost:9000`) et scan interactif** : non démarrée automatiquement (image ~700 Mo + configuration UI/token manuel) ; procédure complète documentée dans `README.md` (section 13) pour la lancer sur Docker Desktop quand souhaité.
 
 ## Résultats des tests

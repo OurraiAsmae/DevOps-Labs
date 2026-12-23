@@ -1,0 +1,34 @@
+================ LAB 17 : MICROSERVICES K8S ================
+Environnement : Minikube v1.28.3 / kubectl v1.36.1
+Namespace : microservices-lab
+
+1. Validation server-side dry-run des manifests microservices (user-service, product-service, order-service, gateway) :
+namespace/microservices-lab created
+deployment.apps/user-service created (server dry run)
+service/user-service created (server dry run)
+deployment.apps/product-service created (server dry run)
+service/product-service created (server dry run)
+deployment.apps/order-service created (server dry run)
+service/order-service created (server dry run)
+service/microservices-gateway created (server dry run)
+
+2. Déploiement live de product-service (2 réplicas) + exposition ClusterIP sur port 8082 :
+deployment.apps/product-service created
+service/product-service exposed
+Waiting for deployment "product-service" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "product-service" rollout to finish: 1 of 2 updated replicas are available...
+deployment "product-service" successfully rolled out
+
+3. Scaling indépendant (2 -> 4 réplicas) :
+deployment.apps/product-service scaled
+Waiting for deployment "product-service" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "product-service" rollout to finish: 3 of 4 updated replicas are available...
+deployment "product-service" successfully rolled out
+
+4. Test de résolution DNS interne Kubernetes + appel HTTP inter-pods (http://product-service:8082) :
+DNS + HTTP test from pod -> http://product-service:8082:
+<title>Welcome to nginx!</title>
+<h1>Welcome to nginx!</h1>
+
+5. Nettoyage complet du namespace :
+namespace "microservices-lab" deleted

@@ -1,0 +1,73 @@
+=== Journal réel d'exécution — Lab 02 (2026-12-23) ===
+
+--- 1. Environnement ---
+git --version : git version 2.56.0.windows.4
+node --version : v26.15.1
+Dépôt central : https://github.com/OurraiAsmae/DevOps-Labs.git
+
+--- 2. Base sur main (d381581) ---
+$ node Lab02-Git-Collaboratif/mon-projet-collaboratif/app.js
+Bonjour depuis l'application !
+
+--- 3. Développeur 1 : branche feature/salutation (80b3577) ---
+$ git checkout -b feature/salutation
+Switched to a new branch 'feature/salutation'
+$ node Lab02-Git-Collaboratif/mon-projet-collaboratif/app.js
+Bonjour, Alice !
+Bonjour, Bob !
+
+--- 4. Développeur 2 : clone séparé + branche feature/compteur (d2c0492) ---
+$ git checkout -b feature/compteur
+Switched to a new branch 'feature/compteur'
+$ node Lab02-Git-Collaboratif/mon-projet-collaboratif/app.js
+Nombre de mots : 3
+$ git push origin feature/compteur
+ * [new branch]      feature/compteur -> feature/compteur
+
+--- 5. Synchronisation Développeur 1 (git fetch) ---
+$ git fetch origin
+From https://github.com/OurraiAsmae/DevOps-Labs
+ * [new branch]      feature/compteur -> origin/feature/compteur
+$ git branch -r
+  origin/HEAD -> origin/main
+  origin/feature/compteur
+  origin/main
+
+--- 6. Conflit de fusion réel sur app.js ---
+$ git merge origin/feature/compteur
+Auto-merging Lab02-Git-Collaboratif/mon-projet-collaboratif/app.js
+CONFLICT (content): Merge conflict in Lab02-Git-Collaboratif/mon-projet-collaboratif/app.js
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status -s
+UU Lab02-Git-Collaboratif/mon-projet-collaboratif/app.js
+
+Marqueurs de conflit observés :
+<<<<<<< HEAD
+function saluer(nom) {
+  return `Bonjour, ${nom} !`;
+}
+
+console.log(saluer("Alice"));
+console.log(saluer("Bob"));
+=======
+function compterMots(texte) {
+  return texte.split(" ").length;
+}
+
+console.log("Nombre de mots :", compterMots("Bonjour le monde"));
+>>>>>>> origin/feature/compteur
+
+--- 7. Résolution du conflit (cda6a55) & Revue de code (3496628) ---
+$ node Lab02-Git-Collaboratif/mon-projet-collaboratif/app.js
+Bonjour, Alice !
+Nombre de mots : 3
+
+--- 8. Graphe Git final sur feature/salutation ---
+* 3496628 (HEAD -> feature/salutation) docs(lab02): ajout de commentaire à la fonction saluer
+*   cda6a55 merge(lab02): résolution du conflit entre feature/salutation et feature/compteur
+|\  
+| * d2c0492 (origin/feature/compteur) feat(lab02): ajout de la fonction compterMots
+* | 80b3577 feat(lab02): ajout de la fonction saluer pour personnaliser les messages
+|/  
+* d381581 (origin/main, origin/HEAD, main) feat(lab02): ajout du fichier principal app.js

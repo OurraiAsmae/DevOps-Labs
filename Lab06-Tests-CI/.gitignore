@@ -1,0 +1,4 @@
+# Rapports générés localement (uploadés comme artefacts en CI)
+reports/
+coverage/
+junit.xml

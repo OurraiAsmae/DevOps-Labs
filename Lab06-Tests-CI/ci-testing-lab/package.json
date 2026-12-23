@@ -1,0 +1,16 @@
+{
+  "name": "ci-testing-lab",
+  "version": "1.0.0",
+  "description": "Application calculatrice Node.js avec Jest, JUnit et couverture pour le Lab 6",
+  "main": "src/calculator.js",
+  "scripts": {
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage"
+  },
+  "author": "OurraiAsmae",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0"
+  }
+}

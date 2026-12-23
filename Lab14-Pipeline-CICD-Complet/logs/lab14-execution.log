@@ -1,0 +1,11 @@
+=== Journal de validation — Lab 14 (2026-12-23) ===
+
+Projet : Lab14-Pipeline-CICD-Complet/my-app (Spring Boot 3.2.5 / Java 17)
+Fichiers : pom.xml, DemoApplication.java, HelloController.java (/hello), DemoApplicationTests.java, sonar-project.properties, Dockerfile (multi-stage)
+Workflow : .github/workflows/lab14-cicd-complete.yml
+
+Chaîne CI/CD 4 jobs :
+1. build        : mvn -B clean compile && mvn -B test + upload lab14-test-reports (if: always())
+2. sonarqube    : needs: build, fetch-depth: 0, mvn -B clean verify + SonarQube Quality Gate (-Dsonar.qualitygate.wait=true si SONAR_TOKEN/SONAR_HOST_URL configurés)
+3. docker-build : needs: [build, sonarqube], Docker Buildx + build multi-stage (push: false)
+4. push         : needs: docker-build, if: main, login ghcr.io (GITHUB_TOKEN) + push tags :latest et :<github.sha>

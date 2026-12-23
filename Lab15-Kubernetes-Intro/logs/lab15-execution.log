@@ -1,0 +1,22 @@
+=== Journal réel d'exécution — Lab 15 sur Minikube v1.28.3 (2026-12-23) ===
+
+Cluster : minikube (Ready, control-plane, v1.28.3), kubectl v1.36.1
+Namespace isolé : lab15-k8s / lab15-check (aucun impact sur les autres namespaces)
+
+--- 1. Pod & Service NodePort ---
+pod/mon-premier-pod   1/1     Running   0   2s
+service/service-nginx NodePort 10.106.175.156 80:30177/TCP
+endpoints/service-nginx 10.244.0.30:80
+kubectl logs mon-premier-pod -> /docker-entrypoint.sh: Launching 10-listen-on-ipv6-by-default.sh ...
+
+--- 2. Deployment (3 réplicas) & Scaling (3 -> 5 -> 1) ---
+deployment.apps/deployment-nginx : 3/3 Running
+kubectl scale --replicas=5 -> 5/5 Running (rollout complete)
+kubectl scale --replicas=1 -> 1/1 Running
+
+--- 3. Auto-réparation (Self-healing) ---
+Suppression manuelle : deployment-nginx-84db797479-59hb9
+Nouveau Pod recréé automatiquement : deployment-nginx-84db797479-n5b5v (1/1 Running)
+
+--- 4. Nettoyage ---
+namespace "lab15-k8s" deleted / namespace "lab15-check" deleted

@@ -1,0 +1,41 @@
+=== Journal réel d'exécution — Lab 06 (2026-12-23) ===
+
+--- 1. Tests unitaires en mode verbose + génération JUnit XML ---
+$ npm test (jest --verbose)
+PASS tests/calculator.test.js
+  Calculator
+    √ addition de deux nombres positifs (2 ms)
+    √ soustraction de deux nombres (1 ms)
+    √ multiplication fonctionnelle
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Time:        0.743 s
+
+Rapport généré : reports/junit.xml (tests="3" failures="0" errors="0")
+
+--- 2. Couverture de code (seuil >= 80%) ---
+$ npm run test:coverage (jest --coverage)
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |     100 |      100 |     100 |     100 |                   
+ calculator.js |     100 |      100 |     100 |     100 |                   
+---------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Fichiers vérifiés : coverage/lcov.info (True), coverage/lcov-report/index.html (True)
+
+--- 3. Simulation de régression (add retourne 0) ---
+$ npm test
+FAIL tests/calculator.test.js
+  Calculator
+    × addition de deux nombres positifs (4 ms)
+    Expected: 5
+    Received: 0
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+
+--- 4. Retour au vert après correction ---
+$ npm run test:coverage
+PASS tests/calculator.test.js (3 passed, 3 total — 100% coverage)
